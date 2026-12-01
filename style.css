@@ -1,0 +1,649 @@
+/* =========================================
+   1. СБРОС СТИЛЕЙ (RESET)
+   ========================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 10px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+    color: #333;
+    background-color: #fcfbfa;
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================================
+   2. ПЕРЕМЕННЫЕ (ЦВЕТА ДЛЯ КАЖДОГО БЛОКА)
+   ========================================= */
+:root {
+    /* Общие отступы */
+    --container-width: 1200px;
+    --section-padding: 6rem 0;
+}
+
+/* 1. Лаванда светлая (по умолчанию) */
+html[data-theme="lavender-light"] {
+  --bg-hero:        #f3eefc;
+  --bg-services:    #faf8ff;
+  --bg-about:       #e6ddf5;
+  --bg-method:      #f3eefc;
+  --bg-session:     #faf8ff;
+  --bg-pricing:     #e6ddf5;
+  --bg-certificates:#faf8ff;
+  --bg-footer:      #4a3f5c;
+
+  --text-title:     #534b63;
+  --text-main:      #2b2438;
+  --text-light:     #5e5470;
+  --text-heading:   #3a2e52;
+  --hero-title:     #3a2e52;
+  --accent-color:   #7b5ea7;
+  --accent-soft:    #b9a6d6;
+}
+
+/* 2. Лаванда тёмная */
+html[data-theme="lavender-dark"] {
+  --bg-hero:        #e0d5f2;
+  --bg-services:    #e8dff7;
+  --bg-about:       #d2c2ea;
+  --bg-method:      #e0d5f2;
+  --bg-session:     #e8dff7;
+  --bg-pricing:     #d2c2ea;
+  --bg-certificates:#e8dff7;
+  --bg-footer:      #3e3450;
+
+  --text-title:     #4a4159;
+  --text-main:      #2b2438;
+  --text-light:     #554a66;
+  --text-heading:   #3a2e52;
+  --hero-title:     #2a1f3d;
+  --accent-color:   #7b5ea7;
+  --accent-soft:    #b9a6d6;
+}
+
+/* 3. Бежевая */
+html[data-theme="beige"] {
+  --bg-hero:        #d9c8b4;
+  --bg-services:    #e8ddcc;
+  --bg-about:       #c4ae94;
+  --bg-method:      #d9c8b4;
+  --bg-session:     #e8ddcc;
+  --bg-pricing:     #c4ae94;
+  --bg-certificates:#e8ddcc;
+  --bg-footer:      #4a3c2e;
+
+  --text-title:     #5a4a3a;
+  --text-main:      #33291f;
+  --text-light:     #6b5a47;
+  --text-heading:   #403326;
+  --hero-title:     #3b2e21;
+  --accent-color:   #a67c52;
+  --accent-soft:    #c9b299;
+}
+
+/* =========================================
+   SWITCHER
+   ========================================= */
+
+.theme-switcher {
+  position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+  display: flex; gap: 10px; padding: 10px;
+  background: #fff; border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.swatch {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.swatch.active { border-color: #333; }
+
+/* =========================================
+   3. ОБЩИЕ КЛАССЫ
+   ========================================= */
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section-title {
+    font-size: 4rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color:var(--accent-color);
+}
+
+.section-text {
+    font-size: 2rem;
+    color: var(--text-light);
+    margin-bottom: 4rem;
+    max-width: 60rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 1.4rem;
+    /* flex: 1; */
+    width: 170px;
+}
+
+.card__icon {
+   width: 50px; 
+}
+
+.card__text {
+    font-size: 1.4rem;
+}
+
+/* =========================================
+   4. БЛОК: HERO (Главный экран)
+   ========================================= */
+
+.hero {
+    background-color: var(--bg-hero);
+    padding: var(--section-padding);
+}
+
+.hero__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+.hero__content {
+    flex: 1;
+    max-width: 50rem;
+}
+
+.hero__title {
+    font-size: 4.8rem;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    color: var(--hero-title);
+}
+
+.hero__text {
+    font-size: 1.8rem;
+    color: var(--text-main);
+}
+
+.hero__image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero__image img {
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 55rem;
+}
+
+/* =========================================
+   5. БЛОК: SERVICES (С чем я работаю)
+   ========================================= */
+
+.services {
+    background-color: var(--bg-services);
+    padding: var(--section-padding);
+}
+
+.services__inner {
+    display: flex;
+    align-items: center;
+    gap: 6rem;
+}
+
+.services__content {
+    flex: 1;
+}
+
+.services__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: calc(33.333% - 2rem); /* 3 колонки */
+    font-size: 1.4rem;
+    color: #444;
+}
+
+.service-item img {
+    margin-bottom: 1rem;
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+}
+
+.services__image {
+    flex: 0 0 40%;
+}
+
+.services__image img {
+    border-radius: 1rem;
+    width: 100%;
+}
+
+/* =========================================
+   6. БЛОК: ABOUT (Обо мне)
+   ========================================= */
+
+.about {
+    background-color: var(--bg-about);
+    padding: var(--section-padding);
+}
+
+.about__inner {
+    display: flex;
+    align-items: center;
+    gap: 6rem;
+}
+
+.about__image {
+    flex: 0 0 40%;
+}
+
+.about__image img {
+    border-radius: 1rem;
+    width: 100%;
+}
+
+.about__content {
+    flex: 1;
+}
+
+.about__text {
+    font-size: 1.8rem;
+    margin-bottom: 4rem;
+}
+
+.about__features {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 1.4rem;
+    flex: 1;
+}
+
+.feature img {
+    margin-bottom: 1rem;
+    width: 4rem;
+    height: 4rem;
+}
+
+/* =========================================
+   7. БЛОК: METHOD (Мой метод)
+   ========================================= */
+
+.method {
+    background-color: var(--bg-method);
+    padding: var(--section-padding);
+}
+
+.method__inner {
+    display: flex;
+    align-items: center;
+    gap: 6rem;
+}
+
+.method__content {
+    flex: 1;
+}
+
+.method__text {
+    font-size: 1.6rem;
+    margin-bottom: 3rem;
+    color: var(--text-light);
+}
+
+.method__list li {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+}
+
+/* Замена иконки списка на кружок */
+.method__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+}
+
+.method__image {
+    flex: 1;
+}
+
+.method__image img {
+    border-radius: 1rem;
+    width: 100%;
+}
+
+/* =========================================
+   8. БЛОК: SESSION (Как проходит сеанс)
+   ========================================= */
+
+.session {
+    background-color: var(--bg-session);
+    padding: var(--section-padding);
+}
+
+.session__text {
+    font-size: 1.6rem;
+    margin-bottom: 4rem;
+    max-width: 70rem;
+}
+
+.session__steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+}
+
+.step__icon {
+    margin: 0 auto 1.5rem;
+    width: 6rem;
+    height: 6rem;
+    background-color: var(--bg-hero);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.step__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.step h3 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #555;
+}
+
+/* =========================================
+   9. БЛОК: PRICING (Услуги) - ДОБАВЛЕН
+   ========================================= */
+
+.pricing {
+    background-color: var(--bg-pricing);
+    padding: var(--section-padding);
+}
+
+.pricing__grid {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.pricing-card {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card img {
+    width: 100%;
+    height: 20rem;
+    object-fit: cover;
+}
+
+.pricing-card__content {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.pricing-card__content h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.pricing-card__content p {
+    font-size: 1.4rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.price {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* =========================================
+   10. БЛОК: CERTIFICATES (Сертификаты)
+   ========================================= */
+
+.certificates {
+    background-color: var(--bg-certificates);
+    padding: var(--section-padding);
+}
+
+.certificates__grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-top: 4rem;
+}
+
+.certificates__grid img {
+    width: calc(25% - 3rem);
+    min-width: 20rem;
+    border: 1px solid #eee;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+}
+
+.certificates__grid img:hover {
+    transform: scale(1.05);
+}
+
+/* =========================================
+   11. БЛОК: FOOTER (Подвал) - ДОБАВЛЕН
+   ========================================= */
+
+.footer {
+    background-color: var(--bg-footer);
+    color: var(--text-white);
+    padding-top: 5rem;
+}
+
+.footer__inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 4rem;
+    padding-bottom: 4rem;
+}
+
+.footer h3 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+.footer p {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #ccc;
+}
+
+.footer a {
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: #fff;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.social-links a {
+    font-size: 1.4rem;
+}
+
+.footer__bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+/* =========================================
+   12. АДАПТИВНОСТЬ (Mobile First / Планшеты)
+   ========================================= */
+
+@media (max-width: 992px) {
+    .hero__inner,
+    .services__inner,
+    .about__inner,
+    .method__inner {
+        flex-direction: column;
+    }
+
+    .hero__image,
+    .services__image,
+    .about__image,
+    .method__image {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+    }
+
+    .services__grid {
+        justify-content: center;
+    }
+    
+    .service-item {
+        width: calc(50% - 2rem); /* 2 колонки на планшете */
+    }
+
+    .session__steps {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .step {
+        flex: 0 0 calc(33.333% - 2rem);
+        margin-bottom: 3rem;
+    }
+
+    .pricing__grid {
+        flex-wrap: wrap;
+    }
+    
+    .pricing-card {
+        flex: 0 0 calc(50% - 1.5rem);
+    }
+
+    .certificates__grid img {
+        width: calc(50% - 3rem);
+    }
+}
+
+@media (max-width: 576px) {
+    .hero__title {
+        font-size: 3.2rem;
+    }
+
+    .about__features {
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    .service-item {
+        width: 100%; /* 1 колонка на телефоне */
+    }
+
+    .step {
+        flex: 0 0 100%;
+    }
+
+    .pricing-card {
+        flex: 0 0 100%;
+    }
+    
+    .certificates__grid img {
+        width: 100%;
+    }
+
+    .footer__inner {
+        flex-direction: column;
+    }
+}
