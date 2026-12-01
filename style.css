@@ -125,6 +125,7 @@ html[data-theme="beige"] {
 /* =========================================
    3. ОБЩИЕ КЛАССЫ
    ========================================= */
+
 .container {
     max-width: var(--container-width);
     margin: 0 auto;
@@ -132,14 +133,14 @@ html[data-theme="beige"] {
 }
 
 .section-title {
-    font-size: 3.2rem;
+    font-size: 4rem;
     font-weight: 600;
     margin-bottom: 2rem;
     color:var(--accent-color);
 }
 
-.section-subtitle {
-    font-size: 1.6rem;
+.section-text {
+    font-size: 2rem;
     color: var(--text-light);
     margin-bottom: 4rem;
     max-width: 60rem;
@@ -149,9 +150,12 @@ html[data-theme="beige"] {
     text-align: center;
 }
 
+
+
 /* =========================================
    4. БЛОК: HERO (Главный экран)
    ========================================= */
+
 .hero {
     background-color: var(--bg-hero);
     padding: var(--section-padding);
@@ -197,6 +201,7 @@ html[data-theme="beige"] {
 /* =========================================
    5. БЛОК: SERVICES (С чем я работаю)
    ========================================= */
+
 .services {
     background-color: var(--bg-services);
     padding: var(--section-padding);
@@ -248,6 +253,7 @@ html[data-theme="beige"] {
 /* =========================================
    6. БЛОК: ABOUT (Обо мне)
    ========================================= */
+
 .about {
     background-color: var(--bg-about);
     padding: var(--section-padding);
@@ -301,6 +307,7 @@ html[data-theme="beige"] {
 /* =========================================
    7. БЛОК: METHOD (Мой метод)
    ========================================= */
+
 .method {
     background-color: var(--bg-method);
     padding: var(--section-padding);
@@ -353,6 +360,7 @@ html[data-theme="beige"] {
 /* =========================================
    8. БЛОК: SESSION (Как проходит сеанс)
    ========================================= */
+
 .session {
     background-color: var(--bg-session);
     padding: var(--section-padding);
@@ -402,6 +410,7 @@ html[data-theme="beige"] {
 /* =========================================
    9. БЛОК: PRICING (Услуги) - ДОБАВЛЕН
    ========================================= */
+
 .pricing {
     background-color: var(--bg-pricing);
     padding: var(--section-padding);
@@ -455,8 +464,9 @@ html[data-theme="beige"] {
 }
 
 /* =========================================
-   10. БЛОК: CERTIFICATES (Сертификаты) - ДОБАВЛЕН
+   10. БЛОК: CERTIFICATES (Сертификаты)
    ========================================= */
+
 .certificates {
     background-color: var(--bg-certificates);
     padding: var(--section-padding);
@@ -486,6 +496,7 @@ html[data-theme="beige"] {
 /* =========================================
    11. БЛОК: FOOTER (Подвал) - ДОБАВЛЕН
    ========================================= */
+
 .footer {
     background-color: var(--bg-footer);
     color: var(--text-white);
@@ -541,6 +552,7 @@ html[data-theme="beige"] {
 /* =========================================
    12. АДАПТИВНОСТЬ (Mobile First / Планшеты)
    ========================================= */
+
 @media (max-width: 992px) {
     .hero__inner,
     .services__inner,
