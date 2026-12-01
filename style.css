@@ -39,90 +39,88 @@ a {
    2. ПЕРЕМЕННЫЕ (ЦВЕТА ДЛЯ КАЖДОГО БЛОКА)
    ========================================= */
 :root {
-    /* Цвета фона для каждого блока */
-    /* 
-    --bg-hero: #f4ede4;
-    --bg-services: #fcfbfa;
-    --bg-about: #e8e0d5;
-    --bg-method: #f4ede4;
-    --bg-session: #fcfbfa;
-    --bg-pricing: #e8e0d5; 
-    --bg-certificates: #fcfbfa; 
-    --bg-footer: #4a4238; 
-    */
-
-    /* Лавандовая палитра светлая */
-   /* 
-    --bg-hero:        #e9e1f7;
-    --bg-services:    #f4effc;
-    --bg-about:       #dcd0f0;
-    --bg-method:      #e9e1f7;
-    --bg-session:     #f4effc;
-    --bg-pricing:     #dcd0f0;
-    --bg-certificates:#f4effc;
-    --bg-footer:      #3e3450;
-
-
-    --hero-title:     #3a2e52;
-    --text-title:     #534b63;
-    --text-main:      #2b2438; 
-    --text-light:     #5e5470; 
-    --text-heading:   #3a2e52; 
-    --text-white:     #ffffff;
-
-    --accent-color:   #7b5ea7; 
-    --accent-soft:    #b9a6d6; 
-*/
-
-    /* Лавандовая палитра темная */
-    --bg-services:    #e8dff7; 
-    --bg-about:       #d2c2ea; 
-    --bg-method:      #e0d5f2;
-    --bg-session:     #e8dff7;
-    --bg-pricing:     #d2c2ea;
-    --bg-certificates:#e8dff7;
-    --bg-footer:      #3e3450;
-
-
-    --hero-title:     #2a1f3d; 
-    --text-title:     #534b63;
-    --text-main:      #2b2438; 
-    --text-light:     #5e5470; 
-    --text-heading:   #3a2e52; 
-    --text-white:     #ffffff;
-    --accent-color:   #7b5ea7; 
-    --accent-soft:    #b9a6d6; 
-    
-  
-    /* Бежевая палитра (средняя и тёмная) */
-    /*
-    --bg-hero:        #d9c8b4; 
-    --bg-services:    #e8ddcc; 
-    --bg-about:       #c4ae94; 
-    --bg-method:      #d9c8b4; 
-    --bg-session:     #e8ddcc; 
-    --bg-pricing:     #c4ae94; 
-    --bg-certificates:#e8ddcc; 
-    --bg-footer:      #4a3c2e; 
-
-  
-    --hero-title:     #3b2e21;
-    --text-title:     #5a4a3a;
-    --text-main:      #33291f; 
-    --text-light:     #6b5a47; 
-    --text-heading:   #403326; 
-    --text-white:     #ffffff;
-
-    --accent-color:   #a67c52; 
-    --accent-soft:    #c9b299; 
-    */
-
-
-
     /* Общие отступы */
     --container-width: 1200px;
     --section-padding: 6rem 0;
 }
+
+/* 1. Лаванда светлая (по умолчанию) */
+html[data-theme="lavender-light"] {
+  --bg-hero:        #f3eefc;
+  --bg-services:    #faf8ff;
+  --bg-about:       #e6ddf5;
+  --bg-method:      #f3eefc;
+  --bg-session:     #faf8ff;
+  --bg-pricing:     #e6ddf5;
+  --bg-certificates:#faf8ff;
+  --bg-footer:      #4a3f5c;
+
+  --text-title:     #534b63;
+  --text-main:      #2b2438;
+  --text-light:     #5e5470;
+  --text-heading:   #3a2e52;
+  --hero-title:     #3a2e52;
+  --accent-color:   #7b5ea7;
+  --accent-soft:    #b9a6d6;
+}
+
+/* 2. Лаванда тёмная */
+html[data-theme="lavender-dark"] {
+  --bg-hero:        #e0d5f2;
+  --bg-services:    #e8dff7;
+  --bg-about:       #d2c2ea;
+  --bg-method:      #e0d5f2;
+  --bg-session:     #e8dff7;
+  --bg-pricing:     #d2c2ea;
+  --bg-certificates:#e8dff7;
+  --bg-footer:      #3e3450;
+
+  --text-title:     #4a4159;
+  --text-main:      #2b2438;
+  --text-light:     #554a66;
+  --text-heading:   #3a2e52;
+  --hero-title:     #2a1f3d;
+  --accent-color:   #7b5ea7;
+  --accent-soft:    #b9a6d6;
+}
+
+/* 3. Бежевая */
+html[data-theme="beige"] {
+  --bg-hero:        #d9c8b4;
+  --bg-services:    #e8ddcc;
+  --bg-about:       #c4ae94;
+  --bg-method:      #d9c8b4;
+  --bg-session:     #e8ddcc;
+  --bg-pricing:     #c4ae94;
+  --bg-certificates:#e8ddcc;
+  --bg-footer:      #4a3c2e;
+
+  --text-title:     #5a4a3a;
+  --text-main:      #33291f;
+  --text-light:     #6b5a47;
+  --text-heading:   #403326;
+  --hero-title:     #3b2e21;
+  --accent-color:   #a67c52;
+  --accent-soft:    #c9b299;
+}
+
+/* =========================================
+   SWITCHER
+   ========================================= */
+
+.theme-switcher {
+  position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+  display: flex; gap: 10px; padding: 10px;
+  background: #fff; border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.swatch {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.swatch.active { border-color: #333; }
 
 /* =========================================
    3. ОБЩИЕ КЛАССЫ
