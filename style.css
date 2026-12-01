@@ -46,6 +46,10 @@ a {
 
 /* 1. Лаванда светлая (по умолчанию) */
 html[data-theme="lavender-light"] {
+  --font-hero:    'Comfortaa', cursive;
+  --font-heading: 'Nunito', sans-serif;
+  --font-body:    'Nunito Sans', sans-serif;
+
   --bg-hero:        #f3eefc;
   --bg-services:    #faf8ff;
   --bg-about:       #e6ddf5;
@@ -66,6 +70,10 @@ html[data-theme="lavender-light"] {
 
 /* 2. Лаванда тёмная */
 html[data-theme="lavender-dark"] {
+  --font-hero:    'Comfortaa', cursive;
+  --font-heading: 'Nunito', sans-serif;
+  --font-body:    'Nunito Sans', sans-serif;
+    
   --bg-hero:        #e0d5f2;
   --bg-services:    #e8dff7;
   --bg-about:       #d2c2ea;
@@ -86,6 +94,10 @@ html[data-theme="lavender-dark"] {
 
 /* 3. Бежевая */
 html[data-theme="beige"] {
+  --font-hero:    'Prata', serif;
+  --font-heading: 'Lora', serif;
+  --font-body:    'Source Sans 3', sans-serif;
+
   --bg-hero:        #d9c8b4;
   --bg-services:    #e8ddcc;
   --bg-about:       #c4ae94;
@@ -133,6 +145,7 @@ html[data-theme="beige"] {
 }
 
 .section-title {
+    font-family: var(--font-heading);
     font-size: 4rem;
     font-weight: 600;
     margin-bottom: 2rem;
@@ -140,6 +153,7 @@ html[data-theme="beige"] {
 }
 
 .section-text {
+    font-family: var(--font-body);
     font-size: 2rem;
     color: var(--text-light);
     margin-bottom: 4rem;
@@ -161,7 +175,8 @@ html[data-theme="beige"] {
 }
 
 .card__icon {
-   width: 50px; 
+   width: 50px;
+   margin-bottom: 1rem;
 }
 
 .card__text {
@@ -190,13 +205,16 @@ html[data-theme="beige"] {
 }
 
 .hero__title {
+    font-family: var(--font-hero);
     font-size: 4.8rem;
+    font-weight: 600;
     line-height: 1.2;
     margin-bottom: 2rem;
     color: var(--hero-title);
 }
 
 .hero__text {
+    font-family: var(--font-hero);
     font-size: 1.8rem;
     color: var(--text-main);
 }
