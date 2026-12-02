@@ -144,6 +144,10 @@ html[data-theme="beige"] {
     padding: 0 2rem;
 }
 
+.section__padding {
+
+}
+
 .section-title {
     font-family: var(--font-heading);
     font-size: 4rem;
@@ -565,7 +569,7 @@ html[data-theme="beige"] {
     color: #fff;
 }
 
-.footer__item {
+/* .footer__item {
     font-family: var(--font-body);
     font-size: 1.6rem;
     margin-bottom: 1rem;
@@ -581,9 +585,69 @@ html[data-theme="beige"] {
 .social-links {
     display: flex;
     flex-direction: column;
-    /* gap: 1rem; */
+   
+} 
+*/
+/* Сброс для списков в футере */
+.contacts__list,
+.socials__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
 }
 
+/* Контакты — вертикальный список */
+.contacts__list {
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contacts__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 1.4rem;
+    color: #ccc;
+}
+
+.contacts__text {
+    color: #aaa;
+    font-size: 1.6rem;
+}
+
+.contacts__link {
+    color: #fff;
+    font-size: 1.6rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contacts__link:hover {
+    color: var(--accent-soft);
+}
+
+/* Соцсети — вертикальный список ссылок */
+.socials__list {
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.social__item {
+    display: flex;
+}
+
+.social__text {
+    font-size: 1.6rem;
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.social__text:hover {
+    color: var(--accent-soft);
+}
 
 .footer__bottom {
     border-top: 1px solid rgba(255,255,255,0.1);
@@ -598,6 +662,10 @@ html[data-theme="beige"] {
    ========================================= */
 
 @media (max-width: 992px) {
+    :root {
+        --section-padding: 4rem 0;
+    }
+
     .hero__inner,
     .services__inner,
     .about__inner,
@@ -646,13 +714,20 @@ html[data-theme="beige"] {
 }
 
 @media (max-width: 576px) {
+    :root {
+        --section-padding: 2rem 0;
+    }
+
     .hero__title {
         font-size: 3.2rem;
     }
 
     .about__features {
-        flex-direction: column;
+        /* flex-direction: column; */
         gap: 3rem;
+        flex-wrap: wrap;
+        justify-content: space-around;
+
     }
 
     .service-item {
@@ -668,7 +743,7 @@ html[data-theme="beige"] {
     }
     
     .certificates__grid img {
-        width: 100%;
+        width: 45%;
     }
 
     .footer__inner {
