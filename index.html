@@ -211,11 +211,30 @@
     <section class="certificates">
         <div class="container">
             <h2 class="section-title text-center">Сертификаты и образование</h2>
-            <div class="certificates__grid">
-                <img src="https://placehold.co/300x400/ffffff/8b7d6b?text=Certificate+1" alt="Сертификат 1">
-                <img src="https://placehold.co/300x400/ffffff/8b7d6b?text=Certificate+2" alt="Сертификат 2">
-                <img src="https://placehold.co/300x400/ffffff/8b7d6b?text=Certificate+3" alt="Сертификат 3">
-                <img src="https://placehold.co/300x400/ffffff/8b7d6b?text=Certificate+4" alt="Сертификат 4">
+
+            <div class="carousel" data-carousel>
+                <button class="carousel__btn carousel__btn--prev" aria-label="Предыдущий сертификат">&#10094;</button>
+
+                <div class="carousel__viewport">
+                    <ul class="carousel__track">
+                        <li class="carousel__slide">
+                            <img src="https://placehold.co/300x400/ffffff/8b7d6b?text=Certificate+1" alt="Сертификат 1">
+                        </li>
+                        <li class="carousel__slide">
+                            <img src="https://placehold.co/300x400/ffffff/8b7d6b?text=Certificate+2" alt="Сертификат 2">
+                        </li>
+                        <li class="carousel__slide">
+                            <img src="https://placehold.co/300x400/ffffff/8b7d6b?text=Certificate+3" alt="Сертификат 3">
+                        </li>
+                        <li class="carousel__slide">
+                            <img src="https://placehold.co/300x400/ffffff/8b7d6b?text=Certificate+4" alt="Сертификат 4">
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="carousel__btn carousel__btn--next" aria-label="Следующий сертификат">&#10095;</button>
+
+                <div class="carousel__dots" aria-label="Навигация по сертификатам"></div>
             </div>
         </div>
     </section>
@@ -228,7 +247,7 @@
                 <ul class="contacts__list">
                     <li class="contacts__item">
                         <span class="contacts__text">Телефон:</span>
-                        <a class="contacts__link" href="tel:+79999999999">+7 (999) 999-99-99</a>
+                        <a class="contacts__link" href="tel:+9650280233">+7 (999) 999-99-99</a>
                     </li>
                     <li class="contacts__item">
                         <span class="contacts__text">Email:</span>
@@ -260,13 +279,132 @@
             </div>
         </div>
         <div class="footer__bottom">
-            <p>&copy; 2024 Гипнотерапия для детей. Все права защищены.</p>
+            <p>&copy; 2026 Мельникова Елена. Уютный Питерский психолог</p>
         </div>
     </footer>
 
 </body>
 
 <script>
+    (function () {
+        const carousel = document.querySelector('[data-carousel]');
+        if (!carousel) return;
+
+        const track = carousel.querySelector('.carousel__track');
+        const slides = Array.from(carousel.querySelectorAll('.carousel__slide'));
+        const prevBtn = carousel.querySelector('.carousel__btn--prev');
+        const nextBtn = carousel.querySelector('.carousel__btn--next');
+        const dotsWrap = carousel.querySelector('.carousel__dots');
+
+        let slidesPerView = getSlidesPerView();
+        let index = 0;
+        let maxIndex = Math.max(0, slides.length - slidesPerView);
+
+        function getSlidesPerView() {
+            const w = window.innerWidth;
+            if (w <= 576) return 1;
+            if (w <= 992) return 2;
+            return 3;
+        }
+
+        function getGap() {
+            return parseFloat(getComputedStyle(track).gap) || 0;
+        }
+
+        function getSlideWidth() {
+            return slides[0].getBoundingClientRect().width + getGap();
+        }
+
+        function buildDots() {
+            dotsWrap.innerHTML = '';
+            for (let i = 0; i <= maxIndex; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'carousel__dot';
+                dot.type = 'button';
+                dot.setAttribute('aria-label', 'Слайд ' + (i + 1));
+                dot.addEventListener('click', () => goTo(i));
+                dotsWrap.appendChild(dot);
+            }
+        }
+
+        function updateDots() {
+            const dots = dotsWrap.children;
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].classList.toggle('is-active', i === index);
+            }
+        }
+
+        function goTo(newIndex) {
+            if (newIndex < 0) {
+                index = maxIndex;               // зацикливаем назад
+            } else if (newIndex > maxIndex) {
+                index = 0;                      // зацикливаем вперёд
+            } else {
+                index = newIndex;
+            }
+            const offset = -index * getSlideWidth();
+            track.style.transform = 'translateX(' + offset + 'px)';
+            updateDots();
+        }
+
+        function next() { goTo(index + 1); }
+        function prev() { goTo(index - 1); }
+
+        /* Кнопки */
+        prevBtn.addEventListener('click', prev);
+        nextBtn.addEventListener('click', next);
+
+        /* Клавиатура */
+        carousel.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prev();
+            if (e.key === 'ArrowRight') next();
+        });
+
+        /* Свайп (тач) */
+        let startX = 0;
+        let isDragging = false;
+
+        track.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+            track.style.transition = 'none';
+        }, { passive: true });
+
+        track.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const dx = e.touches[0].clientX - startX;
+            const offset = -index * getSlideWidth() + dx;
+            track.style.transform = 'translateX(' + offset + 'px)';
+        }, { passive: true });
+
+        track.addEventListener('touchend', (e) => {
+            isDragging = false;
+            track.style.transition = '';
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 50) {
+                dx < 0 ? next() : prev();
+            } else {
+                goTo(index); // возврат
+            }
+        });
+
+        /* Пересчёт при ресайзе */
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                slidesPerView = getSlidesPerView();
+                maxIndex = Math.max(0, slides.length - slidesPerView);
+                if (index > maxIndex) index = maxIndex;
+                buildDots();
+                goTo(index);
+            }, 150);
+        });
+
+        /* Старт */
+        buildDots();
+        goTo(0);
+    })();
     document.documentElement.setAttribute('data-theme', 'lavender-light');
 
     document.querySelectorAll('.theme-switcher button').forEach(btn => {
