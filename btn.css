@@ -1,0 +1,91 @@
+/* ===== Кнопка «Консультация» (светлая лаванда) ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.4rem 3.2rem;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border-radius: 5rem;
+    /* «таблетка» — мягко для психолога */
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.15s ease;
+    user-select: none;
+    margin-top: 2rem;
+}
+
+/* --- Основная: заливка акцентным лавандовым --- */
+.btn--primary {
+    background-color: var(--accent-color);
+    /* #7b5ea7 */
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(123, 94, 167, 0.28);
+}
+
+.btn--primary:hover {
+    background-color: #6a4e93;
+    /* чуть темнее */
+    box-shadow: 0 8px 22px rgba(123, 94, 167, 0.36);
+    transform: translateY(-2px);
+}
+
+.btn--primary:active {
+    background-color: #5c4380;
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(123, 94, 167, 0.28);
+}
+
+/* --- Вторичная: обводка --- */
+.btn--outline {
+    background-color: transparent;
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn--outline:hover {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(123, 94, 167, 0.28);
+    transform: translateY(-2px);
+}
+
+.btn--outline:active {
+    background-color: #6a4e93;
+    border-color: #6a4e93;
+    transform: translateY(0);
+}
+
+/* --- Фокус (доступность) --- */
+.btn:focus-visible {
+    outline: 3px solid var(--accent-soft);
+    /* #b9a6d6 */
+    outline-offset: 3px;
+}
+
+/* --- Размеры (опционально) --- */
+.btn--sm {
+    padding: 1rem 2.2rem;
+    font-size: 1.4rem;
+}
+
+.btn--lg {
+    padding: 1.8rem 4rem;
+    font-size: 1.8rem;
+}
+
+/* --- На всю ширину (для мобильных) --- */
+.btn--block {
+    display: flex;
+    width: 100%;
+}
