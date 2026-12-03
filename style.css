@@ -42,6 +42,28 @@ a {
     /* Общие отступы */
     --container-width: 1200px;
     --section-padding: 6rem 0;
+
+    --font-hero:    'Comfortaa', cursive;
+    --font-heading: 'Nunito', sans-serif;
+    --font-body:    'Nunito Sans', sans-serif;
+
+    --bg-hero:        #f3eefc;
+    --bg-services:    #faf8ff;
+    --bg-about:       #e6ddf5;
+    --bg-method:      #f3eefc;
+    --bg-session:     #faf8ff;
+    --bg-pricing:     #e6ddf5;
+    --bg-certificates:#e6ddf5;
+    /* --bg-certificates:#faf8ff; */
+    --bg-footer:      #4a3f5c;
+
+    --text-title:     #534b63;
+    --text-main:      #2b2438;
+    --text-light:     #5e5470;
+    --text-heading:   #3a2e52;
+    --hero-title:     #3a2e52;
+    --accent-color:   #7b5ea7;
+    --accent-soft:    #b9a6d6;
 }
 
 /* 1. Лаванда светлая (по умолчанию) */
