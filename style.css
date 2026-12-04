@@ -2,6 +2,7 @@
    1. СБРОС СТИЛЕЙ (RESET)
    ========================================= */
 @import url("./btn.css");
+@import url("./lightbox.css");
 
 *,
 *::before,

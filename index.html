@@ -13,6 +13,8 @@
         href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Prata&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
 </head>
 
 <body>
@@ -301,139 +303,14 @@
             <p>&copy; 2026 Мельникова Елена. Уютный Питерский психолог</p>
         </div>
     </footer>
-
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-label="Просмотр сертификата">
+        <button class="lightbox__close" aria-label="Закрыть">&times;</button>
+        <button class="lightbox__btn lightbox__btn--prev" aria-label="Предыдущий">&#10094;</button>
+        <img class="lightbox__img" src="" alt="Просмотр сертификата">
+        <button class="lightbox__btn lightbox__btn--next" aria-label="Следующий">&#10095;</button>
+        <div class="lightbox__counter" aria-live="polite"></div>
+    </div>
 </body>
-
-<script>
-    (function () {
-        const carousel = document.querySelector('[data-carousel]');
-        if (!carousel) return;
-
-        const track = carousel.querySelector('.carousel__track');
-        const slides = Array.from(carousel.querySelectorAll('.carousel__slide'));
-        const prevBtn = carousel.querySelector('.carousel__btn--prev');
-        const nextBtn = carousel.querySelector('.carousel__btn--next');
-        const dotsWrap = carousel.querySelector('.carousel__dots');
-
-        let slidesPerView = getSlidesPerView();
-        let index = 0;
-        let maxIndex = Math.max(0, slides.length - slidesPerView);
-
-        function getSlidesPerView() {
-            const w = window.innerWidth;
-            if (w <= 576) return 1;
-            if (w <= 992) return 2;
-            return 3;
-        }
-
-        function getGap() {
-            return parseFloat(getComputedStyle(track).gap) || 0;
-        }
-
-        function getSlideWidth() {
-            return slides[0].getBoundingClientRect().width + getGap();
-        }
-
-        function buildDots() {
-            dotsWrap.innerHTML = '';
-            for (let i = 0; i <= maxIndex; i++) {
-                const dot = document.createElement('button');
-                dot.className = 'carousel__dot';
-                dot.type = 'button';
-                dot.setAttribute('aria-label', 'Слайд ' + (i + 1));
-                dot.addEventListener('click', () => goTo(i));
-                dotsWrap.appendChild(dot);
-            }
-        }
-
-        function updateDots() {
-            const dots = dotsWrap.children;
-            for (let i = 0; i < dots.length; i++) {
-                dots[i].classList.toggle('is-active', i === index);
-            }
-        }
-
-        function goTo(newIndex) {
-            if (newIndex < 0) {
-                index = maxIndex;               // зацикливаем назад
-            } else if (newIndex > maxIndex) {
-                index = 0;                      // зацикливаем вперёд
-            } else {
-                index = newIndex;
-            }
-            const offset = -index * getSlideWidth();
-            track.style.transform = 'translateX(' + offset + 'px)';
-            updateDots();
-        }
-
-        function next() { goTo(index + 1); }
-        function prev() { goTo(index - 1); }
-
-        /* Кнопки */
-        prevBtn.addEventListener('click', prev);
-        nextBtn.addEventListener('click', next);
-
-        /* Клавиатура */
-        carousel.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') prev();
-            if (e.key === 'ArrowRight') next();
-        });
-
-        /* Свайп (тач) */
-        let startX = 0;
-        let isDragging = false;
-
-        track.addEventListener('touchstart', (e) => {
-            startX = e.touches[0].clientX;
-            isDragging = true;
-            track.style.transition = 'none';
-        }, { passive: true });
-
-        track.addEventListener('touchmove', (e) => {
-            if (!isDragging) return;
-            const dx = e.touches[0].clientX - startX;
-            const offset = -index * getSlideWidth() + dx;
-            track.style.transform = 'translateX(' + offset + 'px)';
-        }, { passive: true });
-
-        track.addEventListener('touchend', (e) => {
-            isDragging = false;
-            track.style.transition = '';
-            const dx = e.changedTouches[0].clientX - startX;
-            if (Math.abs(dx) > 50) {
-                dx < 0 ? next() : prev();
-            } else {
-                goTo(index); // возврат
-            }
-        });
-
-        /* Пересчёт при ресайзе */
-        let resizeTimer;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                slidesPerView = getSlidesPerView();
-                maxIndex = Math.max(0, slides.length - slidesPerView);
-                if (index > maxIndex) index = maxIndex;
-                buildDots();
-                goTo(index);
-            }, 150);
-        });
-
-        /* Старт */
-        buildDots();
-        goTo(0);
-    })();
-    document.documentElement.setAttribute('data-theme', 'lavender-light');
-
-    document.querySelectorAll('.theme-switcher button').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.documentElement.setAttribute('data-theme', btn.dataset.theme);
-            document.querySelectorAll('.theme-switcher button').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        });
-    });
-
-</script>
 
 </html>
