@@ -607,7 +607,7 @@ html[data-theme="beige"] {
 .carousel__slide img {
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
+    /* aspect-ratio: 3 / 4; */
     /* 300x400 */
     object-fit: cover;
     border: 1px solid #eee;
